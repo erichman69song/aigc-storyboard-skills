@@ -22,6 +22,7 @@ description: "AIGC 视频分镜提示词深度优化专家。将纯文案转化�
    - **机位相对转角 (Relative Camera Angle)**：用物理角度定义摄像机摆放（如：向右转动45度，向下倾俯30度）。
    - **屏幕方位锁定 (Screen Space Layout)**：明确锁死角色在屏幕画幅内的左右位置（Screen-Left/Right）与面向（Facing Direction），从底层扼杀“越轴”和“镜像穿模”缺陷。
 2. **背景保留锚点 (Background Retained Anchors)**：上一镜头遗留的关键线索道具（如“弹开的绣匣”、“散落的绣稿”、“银线”）必须作为背景守恒元素，显式地在背景中予以声明并带入下一镜头的生成。
+3. **手持机位呼吸感 (Handheld Shot Style)**：所有机位默认启用手持强呼吸感约束词，在 `camera_movement` 和 `base_visual_prompt` 中挂载：`handheld camera, strong breathing feeling, realistic camera shake`。
 
 ### Step 3: 微表情与微动作物理拆分
 1. **微表情（Expressions）微操**：拒绝“情绪痛苦”等虚词，必须细化到物理表现（如“咬紧牙关，眼眶红起，嘴角微微颤抖”）。
@@ -29,7 +30,9 @@ description: "AIGC 视频分镜提示词深度优化专家。将纯文案转化�
 3. **焦段与景别刚性配对**：根据景别精密计算并配对虚拟相机的物理焦段（如：远景配 `24mm`，全景配 `35mm`，中景配 `50mm`，近景配 `85mm`，特写配 `135mm`，大特写配 `150mm+`）。
 
 ### Step 4: 听觉与台词分类
-在输出中，将对话与音效显式分隔为 **【台词】** 与 **【拟音/环境音效】**（Foley），为后期剪辑和音频配音对齐预留精准锚点。
+在输出中，将对话与音效显式分隔为 **【台词】** 与 **【拟音/环境音效】**（Foley），并强制在拟音描述和视觉提示词中挂载**“No Music背景音乐负向约束”**：
+- *约束词*：`[Negative Prompt]: do not generate music, no background music BGM`。
+- **原因**：防止 AI 自动生成的背景音乐（BGM）污染对白音轨，确保后期拟音与配音轨道100%纯净。
 
 ---
 

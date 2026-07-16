@@ -44,6 +44,7 @@ description: "Lucius 专用的 AIGC 工业级视频分镜提示词架构，基�
 
 ### 5.听觉辅助轨 (Audio/Foley & Dialogue) —— *后期锚点*
 *AI 视频工具不发声，但分镜必须预留听觉与情绪的对准点。*
+- **声学负向约束 (No BGM)**：硬性在提示词中禁止自动合成背景音乐。使用 `[Negative Prompt]: do not generate music, no background music BGM` 锁定干净的对白/拟音轨道。
 - **拟音 (Foley)**：动作产生的物理碰撞声（如：沉甸甸银子落地的金属撞击声、碎石撞击墙壁的清脆声）
 - **台词预留**：明确分出“【台词】”与“【拟音/环境音效】”，留出角色的口型位置与情绪爆发点。
 
@@ -65,7 +66,11 @@ description: "Lucius 专用的 AIGC 工业级视频分镜提示词架构，基�
 明确锁定角色在屏幕（Screen）上的左右朝向及眼神视线方向，防止 AI 大模型自动镜像反转导致画幅穿模和越轴。
 - *例*：`"screen_layout": "何凌处于屏幕左侧（Screen-Left），面向屏幕右侧（Facing Screen-Right）；铁昭处于屏幕右侧，面向屏幕左侧"`
 
-### 4. 背景继承保留锚点 (Background Retained Anchors)
+### 4. 机位风格：手持强呼吸感 (Handheld Shot Style)
+为了消除 AI 视频常见的呆板僵硬感，所有动态和正反打分镜默认启用**“手持强呼吸感镜头”**控制。
+- **控制指令**：`handheld camera, strong breathing feeling, realistic camera shake, organic handheld motion`（手持机位，真实的镜头微晃，有机的物理手持动感，呼吸微颤）。
+
+### 5. 背景继承保留锚点 (Background Retained Anchors)
 显式声明背景中需要强制保留、继承自上一镜头的关键陈设（如：“青石板缝隙中的沙土”、“弹开的梨木绣匣”），直到动作完成或场景切换。
 
 ---
